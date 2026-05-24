@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
-import Sidebar from "@/components/Sidebar";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import DashHeader from "@/components/DashHeader";
 
 export const metadata: Metadata = {
   title: "FuneralFlow",
-  description: "Funeral Flow Demo",
+  description: "Here for you in life's hardest moments",
 };
 
 export default function RootLayout({
@@ -19,12 +13,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex">
-        <Sidebar />
-        <main className="flex-1 overflow-y-auto bg-[#EFF6FF] p-6">
-          {children}
-        </main>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+      </head>
+      <body>
+        <DashHeader />
+        <main>{children}</main>
       </body>
     </html>
   );

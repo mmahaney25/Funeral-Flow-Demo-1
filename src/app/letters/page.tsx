@@ -22,9 +22,12 @@ const INSTITUTIONS: Institution[] = [
 
 const CATEGORIES = ['Financial', 'Insurance', 'Utilities', 'Credit Bureaus', 'Telecom', 'Government'];
 const CAT_COLORS: Record<string, string> = {
-  Financial: 'bg-blue-100 text-blue-700', Insurance: 'bg-purple-100 text-purple-700',
-  Utilities: 'bg-red-100 text-red-700', 'Credit Bureaus': 'bg-amber-100 text-amber-700',
-  Telecom: 'bg-cyan-100 text-cyan-700', Government: 'bg-green-100 text-green-700',
+  Financial: 'bg-[rgba(168,201,160,0.25)] text-[#557a4f]',
+  Insurance: 'bg-[#fdf8ef] text-[#8a6d35]',
+  Utilities: 'bg-[#f5e6e0] text-[#a85a3c]',
+  'Credit Bureaus': 'bg-[#e8e8e3] text-[#555]',
+  Telecom: 'bg-[#e3eaf2] text-[#3a5b86]',
+  Government: 'bg-[rgba(168,201,160,0.25)] text-[#557a4f]',
 };
 
 export default function LettersPage() {
@@ -52,23 +55,23 @@ export default function LettersPage() {
 
   if (letter) {
     return (
-      <div className="max-w-3xl mx-auto">
-        <button onClick={() => { setLetter(null); setSelected(null); setAccountForm({ accountNumber: '', ownership: '', action: '' }); }} className="text-sm text-[#3B82F6] hover:underline mb-4 flex items-center gap-1">
+      <div className="max-w-3xl mx-auto py-10 px-6">
+        <button onClick={() => { setLetter(null); setSelected(null); setAccountForm({ accountNumber: '', ownership: '', action: '' }); }} className="text-sm text-[#5b7a47] hover:underline mb-4 flex items-center gap-1">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           Back to institutions
         </button>
-        <div className="bg-white rounded-xl border border-blue-100 p-6">
+        <div className="bg-[#fdfbf6] rounded-2xl border border-[rgba(43,46,42,0.08)] p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-gray-900">Letter Preview — {letter.inst.name}</h2>
+            <h2 className="text-lg font-semibold text-[#2b2e2a]">Letter Preview — {letter.inst.name}</h2>
             <button onClick={handleDownload} className="btn-primary text-sm">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download
             </button>
           </div>
-          <div className="bg-gray-50 rounded-lg border p-6 font-mono text-sm leading-relaxed">
+          <div className="bg-[#fffdf6] rounded-lg border p-6 font-mono text-sm leading-relaxed">
             <div className="mb-4">
               <p className="font-bold">{letter.inst.name}</p>
-              <p className="text-gray-600">{letter.inst.address}</p>
+              <p className="text-[#74786f]">{letter.inst.address}</p>
             </div>
             <p className="font-bold mb-2">RE: Death Notification — Account {letter.account.accountNumber}</p>
             <p className="mb-3">Dear Sir or Madam,</p>
@@ -82,7 +85,7 @@ export default function LettersPage() {
             <div className="mt-4 pt-4 border-t border-dashed">
               <p>Sincerely,</p>
               <p className="font-bold">John A. Johnson</p>
-              <p className="text-gray-600">Executor, Estate of Barbara M. Johnson</p>
+              <p className="text-[#74786f]">Executor, Estate of Barbara M. Johnson</p>
             </div>
           </div>
         </div>
@@ -92,21 +95,21 @@ export default function LettersPage() {
 
   if (selected) {
     return (
-      <div className="max-w-2xl mx-auto">
-        <button onClick={() => setSelected(null)} className="text-sm text-[#3B82F6] hover:underline mb-4 flex items-center gap-1">
+      <div className="max-w-2xl mx-auto py-10 px-6">
+        <button onClick={() => setSelected(null)} className="text-sm text-[#5b7a47] hover:underline mb-4 flex items-center gap-1">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
           Back to institutions
         </button>
-        <div className="bg-white rounded-xl border border-blue-100 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 mb-1">Account Details — {selected.name}</h2>
-          <p className="text-sm text-gray-500 mb-4">Enter the account information for the notification letter.</p>
+        <div className="bg-[#fdfbf6] rounded-2xl border border-[rgba(43,46,42,0.08)] p-6">
+          <h2 className="text-lg font-semibold text-[#2b2e2a] mb-1">Account Details — {selected.name}</h2>
+          <p className="text-sm text-[#74786f] mb-4">Enter the account information for the notification letter.</p>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-gray-900 block mb-1.5">Account Number</label>
+              <label className="text-sm font-medium text-[#2b2e2a] block mb-1.5">Account Number</label>
               <input type="text" value={accountForm.accountNumber} onChange={e => setAccountForm({...accountForm, accountNumber: e.target.value})} className="input-field" placeholder="e.g. 4821-7739-0012" />
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-900 block mb-1.5">Ownership Type</label>
+              <label className="text-sm font-medium text-[#2b2e2a] block mb-1.5">Ownership Type</label>
               <select value={accountForm.ownership} onChange={e => setAccountForm({...accountForm, ownership: e.target.value})} className="input-field">
                 <option value="">Select...</option>
                 <option value="sole">Sole</option>
@@ -115,7 +118,7 @@ export default function LettersPage() {
               </select>
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-900 block mb-1.5">Intended Action</label>
+              <label className="text-sm font-medium text-[#2b2e2a] block mb-1.5">Intended Action</label>
               <select value={accountForm.action} onChange={e => setAccountForm({...accountForm, action: e.target.value})} className="input-field">
                 <option value="">Select...</option>
                 <option value="close">Close</option>
@@ -132,23 +135,23 @@ export default function LettersPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-2xl font-semibold text-gray-900 mb-1">Notification Letters</h1>
-      <p className="text-sm text-gray-500 mb-6">Generate and send formal death notification letters to institutions that need to be notified.</p>
+    <div className="max-w-4xl mx-auto py-10 px-6">
+      <h1 className="text-[#2b2e2a] mb-1" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '34px', fontWeight: 400 }}>Notification Letters</h1>
+      <p className="text-sm text-[#74786f] mb-6">Generate and send formal death notification letters to institutions that need to be notified.</p>
       {CATEGORIES.filter(cat => INSTITUTIONS.some(i => i.category === cat)).map(cat => (
         <div key={cat} className="mb-6">
-          <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide mb-3">{cat}</h2>
+          <h2 className="text-xs font-semibold text-[#74786f] uppercase tracking-wider mb-3">{cat}</h2>
           <div className="space-y-2">
             {INSTITUTIONS.filter(i => i.category === cat).map(inst => (
-              <div key={inst.name} onClick={() => setSelected(inst)} className="bg-white rounded-xl border border-blue-100 p-4 cursor-pointer hover:border-[#3B82F6] transition-colors flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <div key={inst.name} onClick={() => setSelected(inst)} className="bg-[#fdfbf6] rounded-2xl border border-[rgba(43,46,42,0.08)] p-4 cursor-pointer hover:border-[#a3ad84] transition-colors flex items-center gap-4">
+                <div className="w-10 h-10 rounded-lg bg-[rgba(168,201,160,0.15)] flex items-center justify-center">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b7a47" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 </div>
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-gray-900">{inst.name}</p>
-                  <p className="text-xs text-gray-500 truncate">{inst.address}</p>
+                  <p className="text-sm font-semibold text-[#2b2e2a]">{inst.name}</p>
+                  <p className="text-xs text-[#74786f] truncate">{inst.address}</p>
                 </div>
-                <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${CAT_COLORS[cat] || 'bg-gray-100 text-gray-600'}`}>{cat}</span>
+                <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${CAT_COLORS[cat] || 'bg-[#e8e8e3] text-[#555]'}`}>{cat}</span>
               </div>
             ))}
           </div>

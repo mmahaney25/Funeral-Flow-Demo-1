@@ -16,43 +16,43 @@ const ACCOUNTS: PhoneAccount[] = [
 ];
 
 const STATUS_STYLES: Record<string, string> = {
-  Pending: 'bg-gray-100 text-gray-600',
-  'In Progress': 'bg-blue-100 text-blue-700',
-  Completed: 'bg-green-100 text-green-700',
-  Failed: 'bg-red-100 text-red-700',
+  Pending: 'bg-[#e8e8e3] text-[#74786f]',
+  'In Progress': 'bg-[#e3eaf2] text-[#3a5b86]',
+  Completed: 'bg-[rgba(168,201,160,0.25)] text-[#557a4f]',
+  Failed: 'bg-[#f5e6e0] text-[#a85a3c]',
 };
 
 const TYPE_COLORS: Record<string, string> = {
-  Telecom: 'bg-cyan-50 text-cyan-700',
-  Utility: 'bg-red-50 text-red-700',
-  Insurance: 'bg-purple-50 text-purple-700',
-  Financial: 'bg-blue-50 text-blue-700',
+  Telecom: 'bg-[#e3eaf2] text-[#3a5b86]',
+  Utility: 'bg-[#f5e6e0] text-[#a85a3c]',
+  Insurance: 'bg-[#fdf8ef] text-[#8a6d35]',
+  Financial: 'bg-[rgba(168,201,160,0.25)] text-[#557a4f]',
 };
 
 export default function PhoneCallsPage() {
   const [expanded, setExpanded] = useState<Record<string, boolean>>({ p1: true });
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-semibold text-gray-900 mb-1">AI Phone Calls</h1>
-      <p className="text-sm text-gray-500 mb-6">Our AI voice agent calls institutions on your behalf to cancel or transfer accounts. No hold times, no stress.</p>
+    <div className="max-w-3xl mx-auto py-10 px-6">
+      <h1 className="text-[#2b2e2a] mb-1" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '34px', fontWeight: 400 }}>AI Phone Calls</h1>
+      <p className="text-sm text-[#74786f] mb-6">Our AI voice agent calls institutions on your behalf to cancel or transfer accounts. No hold times, no stress.</p>
 
       <div className="space-y-3">
         {ACCOUNTS.map(acc => (
-          <div key={acc.id} className="bg-white rounded-xl border border-blue-100 p-5">
+          <div key={acc.id} className="bg-[#fdfbf6] rounded-2xl border border-[rgba(43,46,42,0.08)] p-5">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div className="w-10 h-10 rounded-lg bg-[rgba(168,201,160,0.15)] flex items-center justify-center flex-shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5b7a47" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-gray-900">{acc.institution}</p>
-                    <p className="text-xs text-gray-500">{acc.phone}</p>
+                    <p className="text-sm font-semibold text-[#2b2e2a]">{acc.institution}</p>
+                    <p className="text-xs text-[#74786f]">{acc.phone}</p>
                   </div>
                   <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${STATUS_STYLES[acc.status]}`}>{acc.status}</span>
                 </div>
-                <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded-full mt-1 ${TYPE_COLORS[acc.type] || 'bg-gray-50 text-gray-600'}`}>{acc.type}</span>
+                <span className={`inline-block text-xs font-medium px-2 py-0.5 rounded-full mt-1 ${TYPE_COLORS[acc.type] || 'bg-[#e8e8e3] text-[#555]'}`}>{acc.type}</span>
               </div>
               <button
                 onClick={() => {}}
@@ -65,17 +65,17 @@ export default function PhoneCallsPage() {
             <div className="mt-3">
               <button
                 onClick={() => setExpanded({ ...expanded, [acc.id]: !expanded[acc.id] })}
-                className="text-xs text-[#3B82F6] hover:underline flex items-center gap-1"
+                className="text-xs text-[#5b7a47] hover:underline flex items-center gap-1"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={`transition-transform ${expanded[acc.id] ? 'rotate-90' : ''}`}><path d="m9 18 6-6-6-6"/></svg>
                 Transcript
               </button>
               {expanded[acc.id] && (
-                <div className="mt-2 rounded-lg border border-gray-200 bg-gray-50 p-3 min-h-[60px]">
+                <div className="mt-2 rounded-lg border border-[rgba(43,46,42,0.08)] bg-[#faf8f3] p-3 min-h-[60px]">
                   {acc.transcript ? (
-                    <pre className="text-xs text-gray-700 whitespace-pre-wrap font-mono leading-relaxed">{acc.transcript}</pre>
+                    <pre className="text-xs text-[#2b2e2a] whitespace-pre-wrap font-mono leading-relaxed">{acc.transcript}</pre>
                   ) : (
-                    <p className="text-xs text-gray-400 italic">Call transcript will appear here</p>
+                    <p className="text-xs text-[#74786f] italic">Call transcript will appear here</p>
                   )}
                 </div>
               )}
